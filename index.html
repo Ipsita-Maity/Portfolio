@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ipsita Maity | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+    }
+
+    h2.section-title {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Cards & Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .card .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+      display: block;
+      font-weight: 500;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-info strong {
+      color: var(--text);
+    }
+
+    form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    #form-status {
+      font-size: 0.9rem;
+      color: #4ade80;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        justify-content: center;
+      }
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <a href="#" class="logo">Ipsita<span>Maity</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <span class="hero-badge">B.Tech CSE Undergraduate • IEM Kolkata</span>
+      <h1>Hi, I'm Ipsita Maity</h1>
+      <p>
+        First-year Computer Science & Engineering student passionate about software development,
+        Artificial Intelligence, Computer Vision, accessibility technology, and embedded systems.
+        Registered participant in Smart India Hackathon 2026.
+      </p>
+      <div class="btn-group">
+        <a href="Ipsita_Maity_CV.pdf" download="Ipsita_Maity_CV.pdf" class="btn btn-primary">Download CV</a>
+        <a href="#projects" class="btn btn-outline">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </section>
+
+    <!-- Education & About -->
+    <section id="about">
+      <h2 class="section-title">Education & Background</h2>
+      <p class="section-subtitle">Academic journey and areas of interest</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Institute of Engineering & Management (IEM), Kolkata</h3>
+          <span class="meta">2026 – Present | B.Tech in Computer Science & Engineering</span>
+          <p>
+            First-year undergraduate exploring software development, Artificial Intelligence,
+            Computer Vision, and emerging AI technologies. Registered participant in Smart India Hackathon 2026.
+          </p>
+        </div>
+        <div class="card">
+          <h3>School Education</h3>
+          <span class="meta">Academic Record</span>
+          <ul>
+            <li><strong>Higher Secondary Examination (2025):</strong> 83.4%</li>
+            <li><strong>Secondary Examination (2023):</strong> 90.14%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">AI, embedded systems, web development, and programming projects</p>
+      <div class="grid">
+
+        <div class="card">
+          <h3>BactoVision AI</h3>
+          <span class="meta">AI-Powered Biological Microscopy Website</span>
+          <ul>
+            <li>Conceptualized an AI-powered website to help users explore and understand microscopic images of bacteria, microorganisms, and cells.</li>
+            <li>Envisioned AI and Computer Vision features to recognize microorganisms from uploaded microscope images and share educational details.</li>
+            <li>Aims to make microbiology more accessible and interactive for students and biology enthusiasts.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>AI-Based Vibration Monitoring & Earthquake Detection</h3>
+          <span class="meta">Arduino / ESP32 & MPU6050 Project</span>
+          <ul>
+            <li>Designed a prototype concept using an MPU6050 accelerometer and gyroscope with Arduino/ESP32 to monitor ground or structural vibrations.</li>
+            <li>Processes X, Y, and Z acceleration readings to estimate vibration strength and detect unusual patterns.</li>
+            <li>Includes LED and buzzer alerts when readings cross a threshold, with an AI-enabled extension to classify normal activity, movement, machine vibration, and earthquake-like patterns.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Smart Dustbin</h3>
+          <span class="meta">Arduino-Based Waste Management Project</span>
+          <ul>
+            <li>Developed a smart-dustbin concept using Arduino for more convenient and hygienic waste disposal.</li>
+            <li>Uses sensor-based detection to automate the dustbin lid and reduce direct contact.</li>
+            <li>Applies embedded systems and automation to everyday waste-management tasks.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>SignMind Glasses</h3>
+          <span class="meta">AI-Powered Assistive Smart Glasses</span>
+          <ul>
+            <li>Conceptualized smart glasses aimed at reducing communication and accessibility barriers for people with hearing, speech, and visual disabilities.</li>
+            <li>Combines AI, Computer Vision, Augmented Reality, and Natural Language Processing for real-time assistance.</li>
+            <li>Designed as a single intelligent wearable to support multiple accessibility needs.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Amazon Clone</h3>
+          <span class="meta">Web Development Project</span>
+          <ul>
+            <li>Created an Amazon-inspired e-commerce interface using HTML and CSS.</li>
+            <li>Implemented structured, product-oriented layouts and web components.</li>
+            <li>Practiced responsive web design and front-end fundamentals.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Tic Tac Toe & Stone Paper Scissors</h3>
+          <span class="meta">Game Development Projects</span>
+          <ul>
+            <li><strong>Tic Tac Toe:</strong> Implemented game-state handling and winning-condition logic using programming fundamentals.</li>
+            <li><strong>Stone Paper Scissors:</strong> Built interactive game rules, user choices, and result evaluation to strengthen logical problem-solving.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Calculator</h3>
+          <span class="meta">Scientific</span>
+          <ul>
+            <li>Implemented math solve logic using programming fundamentals.</li>
+            <li>Built interactive user choices, and result evaluation to strengthen  mathematical logical problem-solving.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Music Player</h3>
+          <span class="meta">Phone System</span>
+          <ul>
+            <li>Built interactive phone system for playing music.</li>
+            <li>This is help playing music one by one. </li>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <h2 class="section-title">Technical Skills & Interests</h2>
+      <p class="section-subtitle">Tools, languages, and technologies I work with</p>
+      <div class="grid">
+
+        <div class="card">
+          <h3>Programming Languages</h3>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">C++</span>
+            <span class="tag">Python</span>
+             <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Web Technologies</h3>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Hardware & Embedded Systems</h3>
+          <div class="tags">
+            <span class="tag">Arduino</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">MPU6050</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Development & AI Tools</h3>
+          <div class="tags">
+            <span class="tag">Website Development</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">AI-Assisted / Vibe Coding</span>
+            <span class="tag">Google Antigravity</span>
+            <span class="tag">Claude Code</span>
+            <span class="tag">Google AI Studio</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Areas of Interest</h3>
+          <div class="tags">
+            <span class="tag">Artificial Intelligence</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Computer Vision</span>
+            <span class="tag">NLP</span>
+            <span class="tag">Accessibility Technology</span>
+            <span class="tag">Embedded Systems</span>
+            <span class="tag">Software Development</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Certifications & Achievements -->
+    <section id="achievements">
+      <h2 class="section-title">Certifications & Achievements</h2>
+      <p class="section-subtitle">Ongoing learning and activities</p>
+      <div class="grid">
+        <div class="card">
+          <h3>NPTEL Courses (Ongoing)</h3>
+          <span class="meta">Certifications</span>
+          <ul>
+            <li>The Joy of Computing using Python</li>
+            <li>Programming in Modern C++</li>
+            <li>Mathematical Foundations for Machine Learning</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Achievements & Activities</h3>
+          <span class="meta">Hands-On Experience & Competitions</span>
+          <ul>
+            <li><strong>Smart India Hackathon 2026:</strong> Registered participant.</li>
+            <li><strong>Academics:</strong> 90.14% in Secondary (2023) and 83.4% in Higher Secondary (2025).</li>
+            <li>Actively building projects and exploring AI-assisted development with GitHub, Claude Code, Google Antigravity, and Google AI Studio.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact Me</h2>
+      <p class="section-subtitle">Feel free to reach out for collaborations, projects, or opportunities</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><strong>Email:</strong> <a href="mailto:ipsitamaity03@gmail.com">ipsitamaity03@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+918900257918">+91 89002 57918</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/Ipsita-Maity" target="_blank" rel="noopener">https://github.com/Ipsita-Maity</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/ipsita-maity" target="_blank" rel="noopener">https://linkedin.com/in/ipsita-maity</a></p>
+          <p><strong>X:</strong> <a href="https://x.com/Ipsita_Maity_" target="_blank" rel="noopener">https://x.com/Ipsita_Maity_</a></p>
+          <br />
+              <a href="Ipsita_Maity_CV.pdf" download="Ipsita_Maity_CV.pdf" class="btn btn-primary">Download CV (PDF)</a>
+        </div>
+
+        <form id="contact-form">
+          <input type="text" id="name" placeholder="Your Name" required />
+          <input type="email" id="email" placeholder="Your Email" required />
+          <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Ipsita Maity. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Auto-update footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Contact form mailto feedback
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:ipsitamaity03@gmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById("form-status").textContent = "Opening your email app to send the message...";
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
